@@ -1,0 +1,4 @@
+[submodule "docs"]
+    path = docs
+    url = https://github.com/bitshares/bitshares-core.wiki.git
+    ignore = dirty
