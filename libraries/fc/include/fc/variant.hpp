@@ -360,7 +360,7 @@ namespace fc
         variant( const optional<T>& v, uint32_t max_depth )
         {
            _FC_ASSERT( max_depth > 0, "Recursion depth exceeded!" );
-           memset( this, 0, sizeof(*this) );
+           memset( static_cast<void*>(this), 0, sizeof(*this) );
            if( v.valid() ) *this = variant( *v, max_depth - 1 );
         }
 
@@ -579,7 +579,7 @@ namespace fc
    template<typename T>
    variant::variant( const T& val, uint32_t max_depth )
    {
-      memset( this, 0, sizeof(*this) );
+      memset( static_cast<void*>(this), 0, sizeof(*this) );
       to_variant( val, *this, max_depth );
    }
 
